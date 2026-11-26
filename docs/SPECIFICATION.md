@@ -2,9 +2,12 @@
 
 **Deutsche Fassung: [SPEZIFIKATION.md](SPEZIFIKATION.md)**
 
-Status 2026-10-25 · approved. This English text is a translation of the approved German original ([SPEZIFIKATION.md](SPEZIFIKATION.md)); where the two differ, the German version prevails.
+Status 2026-11-26 · approved on 2026-10-25. This English text is a translation of the approved German original ([SPEZIFIKATION.md](SPEZIFIKATION.md)); where the two differ, the German version prevails.
 
-**Changes after approval (2026-10-25, accepted by the user):** three-level decision rule with uniform terms (section 4); self-test pattern without `FE`/`FD`/`FC` (section 4); transmit lock from package 8, release in package 15 (sections 7 and 14); run control (section 14).
+**Changes after approval (accepted by the user):**
+
+- 2026-10-25: three-level decision rule with uniform terms (section 4); self-test pattern without `FE`/`FD`/`FC` (section 4); transmit lock from package 8, release in package 15 (sections 7 and 14); run control (section 14).
+- 2026-11-26: counters over the entire run duration (section 4); recording written continuously to the storage medium, no ring buffer (section 12); packages 4 and 6 extended accordingly (section 14).
 
 ## 1 Purpose and scope
 
@@ -129,6 +132,8 @@ Without echo (direct connection) only an upper bound is estimated from the sprea
 Equality at the limit counts as "met". A result based on an estimate (direct connection) keeps the label "estimate, not measured". Error rates do not fall under this rule but under the rule of three. Throughout the program, reports and manual the terms "met", "not met", "undecidable" (German „erfüllt“, „nicht erfüllt“, „nicht entscheidbar“) are used uniformly.
 
 **Error rates** by the rule of three: 0 errors in n frames demonstrate an error rate below 3/n at 95 %. The program derives the required test duration from this (example: below 0.1 % requires 3000 error-free frames).
+
+**Counters:** all counters and key figures of a run (e.g. frames, discarded frames, collisions, foreign and unsolicited frames, errors) are kept over the entire run duration, independently of the display and of the recording file. They are never computed from a limited buffer (see section 12, Recording).
 
 ## 5 Device catalog
 
@@ -428,6 +433,19 @@ Every run and every calibration ends with a ZIP file whose name contains program
 
 CSV according to RFC 4180, timestamps according to ISO 8601. Recordings can be re-loaded offline in a dedicated format and analysed differently.
 
+**Recording**
+
+Lesson from the CI-V Prüfer: there, a ring buffer in RAM overwrote the beginning of the recording during a long-term run, and the counter values in the report covered only the remainder of the run.
+
+- During a run the recording is written continuously to a file in the run's working folder, in the dedicated format and append-only. There is no ring buffer; nothing is overwritten or discarded.
+- Data is written in blocks, at least once per second, with a forced write to the storage medium. After a crash or power failure everything up to the last block is readable. On the next start the program asks: "Incomplete recording found – save it?"
+- The list in the bus monitor is only a view and shows the last N telegrams (adjustable). Older telegrams are shown by re-loading the recording.
+- Storage space: before the start the program compares the free space with the requirement of a fully loaded bus for the planned run duration and warns if it is insufficient. During the run it warns when less than 1 GB is free; below 200 MB it ends the run in an orderly way with the note "Recording ended: storage space exhausted". It never overwrites anything.
+- The report states the recording period, the number of telegrams and any gaps. A test checks that the counters in the report match the number of telegrams in the recording.
+- `telegramme.csv` in the ZIP file is generated from the recording at the end of the run.
+- The bus monitor can also record without a run, via the "Recording" switch (start/stop), under the same rules.
+- These rules apply equally to the desktop application and the command-line program.
+
 **User interface** (draft of 2026-10-23 approved)
 
 1. Sequence editor: project tree, step list, properties, compact bus monitor
@@ -499,9 +517,9 @@ Construction is split into 26 packages, one package per run, on Mondays, Wednesd
 | 1 | 1 | Repository foundation: LICENSE, README, .gitignore, structure, CMake |  |
 | 1 | 2 | Build pipeline Windows, Linux, Raspberry Pi |  |
 | 1 | 3 | Serial transport, DTR/RTS off, port selection |  |
-| 2 | 4 | Frame parser, echo, collision, jammer |  |
+| 2 | 4 | Frame parser, echo, collision, jammer, run counters |  |
 | 2 | 5 | Adapter self-test, measurement uncertainty |  |
-| 2 | 6 | Bus monitor in the UI, recording | ⏸ Intermediate test with the Pico (approx. 15 min) |
+| 2 | 6 | Bus monitor in the UI, recording written continuously to the storage medium | ⏸ Intermediate test with the Pico (approx. 15 min) |
 | 3 | 7 | Corrections from the intermediate test |  |
 | 3 | 8 | Catalog format, data types, decoder, base profile, central transmit lock (no release) |  |
 | 3 | 9 | IC-7610 profile part 1 |  |

@@ -2,9 +2,12 @@
 
 **English version: [SPECIFICATION.md](SPECIFICATION.md)**
 
-Stand 25.10.2026 · freigegeben. Dies ist die freigegebene Originalfassung; die englische Fassung ist eine Übersetzung. Bei Abweichungen gilt diese deutsche Fassung.
+Stand 26.11.2026 · freigegeben am 25.10.2026. Dies ist die freigegebene Originalfassung; die englische Fassung ist eine Übersetzung. Bei Abweichungen gilt diese deutsche Fassung.
 
-**Änderungen nach der Freigabe (25.10.2026, vom Anwender angenommen):** Entscheidungsregel dreistufig mit einheitlichen Begriffen (Abschnitt 4); Selbsttest-Muster ohne `FE`/`FD`/`FC` (Abschnitt 4); Sendesperre ab Paket 8, Freigabe in Paket 15 (Abschnitt 7 und 14); Laufsteuerung (Abschnitt 14).
+**Änderungen nach der Freigabe (vom Anwender angenommen):**
+
+- 25.10.2026: Entscheidungsregel dreistufig mit einheitlichen Begriffen (Abschnitt 4); Selbsttest-Muster ohne `FE`/`FD`/`FC` (Abschnitt 4); Sendesperre ab Paket 8, Freigabe in Paket 15 (Abschnitt 7 und 14); Laufsteuerung (Abschnitt 14).
+- 26.11.2026: Zähler über die gesamte Laufdauer (Abschnitt 4); Mitschnitt fortlaufend auf den Datenträger, kein Ringspeicher (Abschnitt 12); Pakete 4 und 6 entsprechend ergänzt (Abschnitt 14).
 
 ## 1 Zweck und Abgrenzung
 
@@ -129,6 +132,8 @@ Ohne Echo (Direktverbindung) wird nur eine Obergrenze aus der Streuung der Antwo
 Gleichheit auf der Grenze gilt als „erfüllt“. Beruht ein Ergebnis auf einer Schätzung (Direktverbindung), behält es den Vermerk „Schätzung, nicht gemessen“. Fehlerraten fallen nicht unter diese Regel, sondern unter die Dreierregel. Im ganzen Programm, in Berichten und in der Anleitung gelten einheitlich die Begriffe „erfüllt“, „nicht erfüllt“, „nicht entscheidbar“ (englisch „met“, „not met“, „undecidable“).
 
 **Fehlerraten** nach der Dreierregel: 0 Fehler in n Rahmen belegen eine Fehlerrate unter 3/n bei 95 %. Das Programm rechnet daraus die nötige Testdauer (Beispiel: unter 0,1 % braucht 3000 fehlerfreie Rahmen).
+
+**Zähler:** Alle Zähler und Kennzahlen eines Laufs (z. B. Rahmen, verworfene Rahmen, Kollisionen, fremde und unaufgeforderte Rahmen, Fehler) werden über die gesamte Laufdauer geführt, unabhängig von Anzeige und Mitschnittdatei. Sie werden nie aus einem begrenzten Speicher berechnet (siehe Abschnitt 12, Mitschnitt).
 
 ## 5 Gerätekatalog
 
@@ -428,6 +433,19 @@ Jeder Lauf und jede Kalibrierung endet mit einer ZIP-Datei, deren Name Programmv
 
 CSV nach RFC 4180, Zeitstempel nach ISO 8601. Mitschnitte sind in einem eigenen Format offline wieder einlesbar und anders auswertbar.
 
+**Mitschnitt**
+
+Lehre aus dem CI-V Prüfer: Dort hat ein Ringspeicher im Arbeitsspeicher in einem Langzeitlauf den Anfang des Mitschnitts überschrieben, und die Zählerstände im Bericht galten nur für den Rest des Laufs.
+
+- Der Mitschnitt wird während des Laufs fortlaufend in eine Datei im Arbeitsordner des Laufs geschrieben, im eigenen Format und nur anhängend. Es gibt keinen Ringspeicher; nichts wird überschrieben oder verworfen.
+- Geschrieben wird blockweise, spätestens jede Sekunde, mit erzwungenem Schreiben auf den Datenträger. Nach Absturz oder Stromausfall ist alles bis zum letzten Block lesbar. Beim nächsten Start fragt das Programm: „Unvollständiger Mitschnitt gefunden – sichern?“
+- Die Liste im Busmonitor ist nur eine Ansicht und zeigt die letzten N Telegramme (einstellbar). Ältere Telegramme werden über das Wiedereinlesen des Mitschnitts angezeigt.
+- Speicherplatz: Vor dem Start vergleicht das Programm den freien Platz mit dem Bedarf bei voll ausgelastetem Bus für die geplante Laufdauer und warnt, wenn er nicht reicht. Während des Laufs warnt es bei weniger als 1 GB freiem Platz; bei weniger als 200 MB beendet es den Lauf geordnet mit dem Vermerk „Mitschnitt beendet: Speicherplatz erschöpft“. Es überschreibt nie etwas.
+- Der Bericht nennt Mitschnittzeitraum, Anzahl der Telegramme und Lücken. Ein Test prüft, dass die Zähler im Bericht mit der Anzahl der Telegramme im Mitschnitt übereinstimmen.
+- `telegramme.csv` in der ZIP-Datei wird am Ende des Laufs aus dem Mitschnitt erzeugt.
+- Der Busmonitor kann auch ohne Lauf mitschneiden, über den Schalter „Mitschnitt“ (Start/Stopp), nach denselben Regeln.
+- Diese Regeln gelten gleichermaßen für Desktopanwendung und Kommandozeilenprogramm.
+
 **Oberfläche** (Entwurf vom 23.10.2026 freigegeben)
 
 1. Ablauf-Editor: Projektbaum, Schrittliste, Eigenschaften, Busmonitor-Kurzansicht
@@ -499,9 +517,9 @@ Gebaut wird in 26 Paketen, je ein Paket pro Lauf, montags, mittwochs und freitag
 | 1 | 1 | Repo-Grundlage: LICENSE, README, .gitignore, Struktur, CMake |  |
 | 1 | 2 | Build-Pipeline Windows, Linux, Raspberry Pi |  |
 | 1 | 3 | Transport seriell, DTR/RTS aus, Port-Auswahl |  |
-| 2 | 4 | Rahmenparser, Echo, Kollision, Jammer |  |
+| 2 | 4 | Rahmenparser, Echo, Kollision, Jammer, Laufzähler |  |
 | 2 | 5 | Adapter-Selbsttest, Messunsicherheit |  |
-| 2 | 6 | Busmonitor in der Oberfläche, Mitschnitt | ⏸ Zwischentest mit dem Pico (ca. 15 min) |
+| 2 | 6 | Busmonitor in der Oberfläche, Mitschnitt fortlaufend auf den Datenträger | ⏸ Zwischentest mit dem Pico (ca. 15 min) |
 | 3 | 7 | Korrekturen aus dem Zwischentest |  |
 | 3 | 8 | Katalogformat, Datentypen, Dekoder, Basisprofil, zentrale Sendesperre (ohne Freigabe) |  |
 | 3 | 9 | IC-7610-Profil Teil 1 |  |

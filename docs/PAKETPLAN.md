@@ -62,12 +62,12 @@ Week numbers count build weeks from the start, without waiting times. / Wochen a
 
 ### Week 2 / Woche 2
 
-- [ ] **P04** – Frame parser, echo, collision, jammer
-  Rahmenparser, Echo, Kollision, Jammer
+- [ ] **P04** – Frame parser, echo, collision, jammer, run counters (spec section 4, Counters)
+  Rahmenparser, Echo, Kollision, Jammer, Laufzähler (Spezifikation Abschnitt 4, Zähler)
 - [ ] **P05** – Adapter self-test, measurement uncertainty
   Adapter-Selbsttest, Messunsicherheit
-- [ ] **P06** – Bus monitor in the UI, recording
-  Busmonitor in der Oberfläche, Mitschnitt
+- [ ] **P06** – Bus monitor in the UI, recording written continuously to the storage medium, no ring buffer (spec section 12, Recording)
+  Busmonitor in der Oberfläche, Mitschnitt fortlaufend auf den Datenträger, kein Ringspeicher (Spezifikation Abschnitt 12, Mitschnitt)
   UI per / Gestaltung nach `docs/ui-draft/` (Lauf.dc.html)
 - [ ] **⏸ H1** – Intermediate test with the Pico (approx. 15 min) — waits for the user's report
   Zwischentest mit dem Pico (ca. 15 min) — wartet auf Rückmeldung des Anwenders
