@@ -61,7 +61,7 @@ Week numbers count build weeks from the start, without waiting times. / Wochen a
 
 - [x] **P01** – Repository foundation: LICENSE, README, .gitignore, structure, CMake
   Repo-Grundlage: LICENSE, README, .gitignore, Struktur, CMake
-- [ ] **P02** – Build pipeline Linux x86_64 (AppImage)
+- [x] **P02** – Build pipeline Linux x86_64 (AppImage)
   Build-Pipeline Linux x86_64 (AppImage)
 - [ ] **P03** – Serial transport, DTR/RTS off, port selection
   Transport seriell, DTR/RTS aus, Port-Auswahl
