@@ -19,6 +19,12 @@ Englisch zuerst, Deutsch jeweils darunter. Grundlage: Spezifikation Abschnitt 14
 3. Ist dieser Punkt ein Haltepunkt (⏸), bietet sie keinen Bau an, sondern fragt nach dem Testergebnis. Ein Haltepunkt wird nur durch die Rückmeldung des Anwenders selbst geschlossen: Die Rückmeldung wird in `STAND.md` eingetragen, der Haltepunkt hier abgehakt, beides committet.
 4. Ein Baulauf baut genau ein Paket (oder den nächsten Teil davon, siehe Regel 6) und endet dann.
 
+## Platform order / Reihenfolge der Plattformen (as of 2026-12-29, overrides spec section 14 on this point)
+
+**EN** Functions and user interface are built and tested on Linux x86_64 first. The builds for Windows and Raspberry Pi follow after the test (P02b, after hold point H1). The target systems of version 1 are unchanged.
+
+**DE** Funktionen und Oberfläche werden zuerst unter Linux x86_64 gebaut und geprüft. Die Builds für Windows und Raspberry Pi folgen nach dem Test (P02b, nach Haltepunkt H1). Die Zielsysteme der Version 1 bleiben unverändert.
+
 ## Rules for every run / Regeln für jeden Lauf
 
 **EN**
@@ -55,8 +61,8 @@ Week numbers count build weeks from the start, without waiting times. / Wochen a
 
 - [x] **P01** – Repository foundation: LICENSE, README, .gitignore, structure, CMake
   Repo-Grundlage: LICENSE, README, .gitignore, Struktur, CMake
-- [ ] **P02** – Build pipeline Windows, Linux, Raspberry Pi
-  Build-Pipeline Windows, Linux, Raspberry Pi
+- [ ] **P02** – Build pipeline Linux x86_64 (AppImage)
+  Build-Pipeline Linux x86_64 (AppImage)
 - [ ] **P03** – Serial transport, DTR/RTS off, port selection
   Transport seriell, DTR/RTS aus, Port-Auswahl
 
@@ -71,6 +77,8 @@ Week numbers count build weeks from the start, without waiting times. / Wochen a
   UI per / Gestaltung nach `docs/ui-draft/` (Lauf.dc.html)
 - [ ] **⏸ H1** – Intermediate test with the Pico (approx. 15 min) — waits for the user's report
   Zwischentest mit dem Pico (ca. 15 min) — wartet auf Rückmeldung des Anwenders
+- [ ] **P02b** – Build pipeline Windows and Raspberry Pi (moved from P02 on 2026-12-29)
+  Build-Pipeline Windows und Raspberry Pi (am 29.12.2026 aus P02 hierher verschoben)
 
 ### Week 3 / Woche 3
 

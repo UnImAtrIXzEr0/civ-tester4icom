@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=civ-tester4icom
+Comment=Measurement and test program for CI-V buses
+Comment[de]=Mess- und Testprogramm für CI-V-Busse
+Exec=civ-tester4icom
+Icon=civ-tester4icom
+Terminal=false
+Categories=Development;HamRadio;

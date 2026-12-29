@@ -33,6 +33,7 @@ Programs: `build/src/app/civ-tester4icom` (desktop) and `build/src/cli/civ-teste
 | `src/app` | desktop application |
 | `src/cli` | command-line program |
 | `tests` | unit tests |
+| `packaging` | AppImage for Linux |
 | `docs` | specification, package plan, progress log, approved UI draft |
 
 ## Licence
@@ -65,6 +66,7 @@ Voraussetzungen: 64-Bit-System, C++17-Compiler, CMake ab 3.22, Ninja, Qt ab 6.4.
 | `src/app` | Desktopanwendung |
 | `src/cli` | Kommandozeilenprogramm |
 | `tests` | Unit-Tests |
+| `packaging` | AppImage für Linux |
 | `docs` | Spezifikation, Paketplan, Fortschrittsprotokoll, freigegebener Oberflächenentwurf |
 
 ### Lizenz
