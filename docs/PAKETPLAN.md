@@ -70,7 +70,7 @@ Week numbers count build weeks from the start, without waiting times. / Wochen a
 
 - [x] **P04** – Frame parser, echo, collision, jammer, run counters (spec section 4, Counters)
   Rahmenparser, Echo, Kollision, Jammer, Laufzähler (Spezifikation Abschnitt 4, Zähler)
-- [ ] **P05** – Adapter self-test, measurement uncertainty
+- [x] **P05** – Adapter self-test, measurement uncertainty
   Adapter-Selbsttest, Messunsicherheit
 - [ ] **P06** – Bus monitor in the UI, recording written continuously to the storage medium, no ring buffer (spec section 12, Recording)
   Busmonitor in der Oberfläche, Mitschnitt fortlaufend auf den Datenträger, kein Ringspeicher (Spezifikation Abschnitt 12, Mitschnitt)

@@ -17,9 +17,13 @@ add_library(civ_core STATIC
     portlist.h
     serialtransport.cpp
     serialtransport.h
+    selftest.cpp
+    selftest.h
     transmitgate.cpp
     transmitgate.h
-    transport.h)
+    transport.h
+    uncertainty.cpp
+    uncertainty.h)
 
 target_include_directories(civ_core PUBLIC
     "${PROJECT_SOURCE_DIR}/src"

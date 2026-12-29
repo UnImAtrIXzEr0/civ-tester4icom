@@ -12,6 +12,7 @@ target_compile_definitions(tst_about PRIVATE
 civ_add_test(tst_transmitgate)
 civ_add_test(tst_frameparser)
 civ_add_test(tst_buslink)
+civ_add_test(tst_selftest)
 if(UNIX)
     civ_add_test(tst_serialtransport) # uses pseudo terminals
 endif()

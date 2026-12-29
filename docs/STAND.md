@@ -21,6 +21,17 @@ Plan and rules: [PAKETPLAN.md](PAKETPLAN.md)
 
 ## Entries / Einträge
 
+### 2026-12-29 10:19 · P05 · complete
+- Done: Adapter self-test with 60 probes (480 bytes) of 4 and 12 bytes at random intervals, fixed latency, jitter (type A), time grid (type B), U with k = 2, decision rule according to ILAC-G8, output formats for time values. The FTDI latency timer is read on Linux.
+- Open / next run continues at: P06. Repetition every 30 min and display come with P06. Without echo no uncertainty is stated yet; the estimate from response times needs commands and follows after P08.
+- Observations: In addition to the specification, the two probe lengths check the byte time on the bus: a wrong baud rate or an echo that does not come from the bus is reported instead of a wrong uncertainty. Open question for P12: the specification takes the smallest value as fixed latency; corrected response times then remain too large by (mean − minimum) on average.
+- Commit: `P05: adapter self-test, measurement uncertainty`
+
+- Erledigt: Adapter-Selbsttest mit 60 Proben (480 Byte) zu 4 und 12 Byte in zufälligen Abständen, feste Latenz, Jitter (Typ A), Zeitraster (Typ B), U mit k = 2, Entscheidungsregel nach ILAC-G8, Ausgabeformate für Zeitwerte. Der FTDI-Latenztimer wird unter Linux ausgelesen.
+- Offen / nächster Lauf macht weiter bei: P06. Wiederholung alle 30 min und Anzeige kommen mit P06. Ohne Echo wird noch keine Unsicherheit angegeben; die Schätzung aus Antwortzeiten braucht Befehle und folgt nach P08.
+- Auffälligkeiten: Zusätzlich zur Spezifikation prüfen die zwei Probenlängen die Bytezeit auf dem Bus: Eine falsche Baudrate oder ein Echo, das nicht vom Bus kommt, wird gemeldet, statt eine falsche Unsicherheit auszugeben. Offene Frage für P12: Die Spezifikation nimmt den kleinsten Wert als feste Latenz; korrigierte Antwortzeiten bleiben dann im Mittel um (Mittelwert − Minimum) zu groß.
+- Commit: `P05: adapter self-test, measurement uncertainty`
+
 ### 2026-12-29 10:15 · P04 · complete
 - Done: Frame parser without byte loss (frames, discarded data by reason, jammer), bus layer with bus-idle check, echo comparison, collision handling (abort, 5 × FC, back-off, max. 3 retries), counters independent of any buffer. Unit tests incl. random byte sequences and a simulated bus.
 - Open / next run continues at: P05.
