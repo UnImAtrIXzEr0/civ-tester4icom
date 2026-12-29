@@ -3,6 +3,7 @@
 #include <QByteArray>
 #include <QString>
 
+#include <cerrno>
 #include <cstdlib>
 #include <fcntl.h>
 #include <unistd.h>
@@ -22,7 +23,20 @@ public:
 
     QString path() const { return m_path; }
     int fd() const { return m_fd; }
-    bool write(const QByteArray &data) { return ::write(m_fd, data, data.size()) == data.size(); }
+    // Waits while the terminal buffer is full.
+    bool write(QByteArray data)
+    {
+        while (!data.isEmpty()) {
+            const auto n = ::write(m_fd, data, size_t(data.size()));
+            if (n < 0 && errno != EAGAIN)
+                return false;
+            if (n > 0)
+                data.remove(0, int(n));
+            else
+                ::usleep(200);
+        }
+        return true;
+    }
     QByteArray read()
     {
         char buffer[4096];

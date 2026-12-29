@@ -13,8 +13,10 @@ civ_add_test(tst_transmitgate)
 civ_add_test(tst_frameparser)
 civ_add_test(tst_buslink)
 civ_add_test(tst_selftest)
-if(UNIX)
-    civ_add_test(tst_serialtransport) # uses pseudo terminals
+civ_add_test(tst_recording)
+if(UNIX) # these use pseudo terminals
+    civ_add_test(tst_serialtransport)
+    civ_add_test(tst_bussession)
 endif()
 
 add_test(NAME cli_version COMMAND civ_cli --version)

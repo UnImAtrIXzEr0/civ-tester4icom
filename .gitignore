@@ -25,6 +25,8 @@ tabelle.csv
 messwerte.csv
 ergebnisse.json
 telegramme.csv
+*.civrec
+*.civrec.part
 /recordings/
 /reports/
 

@@ -6,11 +6,13 @@
 
 Open measurement and test program for Icom CI-V buses and equipment with a CI-V interface, for radio amateurs and developers of home-built accessories. Desktop application in C++17 with Qt 6.
 
-**Status:** under construction. So far there is only the program skeleton: it opens no port and sends nothing. What is planned is described in the [specification](docs/SPECIFICATION.md); progress is recorded in the [package plan](docs/PAKETPLAN.md) and the [progress log](docs/STAND.md).
+**Status:** under construction. So far there are the adapter self-test, the bus monitor and the recording, tested on Linux only and not yet on real hardware. The program sends only the self-test pattern and, after a collision, the CI-V collision signal `FC`; it sends no commands. What is planned is described in the [specification](docs/SPECIFICATION.md); progress is recorded in the [package plan](docs/PAKETPLAN.md) and the [progress log](docs/STAND.md).
 
 ## Safety
 
 The program is provided without warranty (see [LICENSE](LICENSE)). Sequences containing transmit-triggering commands are run at your own risk and only into a dummy load.
+
+When a serial port is opened, the operating system can activate DTR and RTS for a moment before the program switches them off. Switch off USB SEND/keying via DTR or RTS in the radio before connecting.
 
 ## Building
 
@@ -48,11 +50,13 @@ Programs: `build/src/app/civ-tester4icom` (desktop) and `build/src/cli/civ-teste
 
 Offenes Mess- und Testprogramm für Icom-CI-V-Busse und Geräte mit CI-V-Schnittstelle, für Funkamateure und Entwickler von Eigenbau-Zubehör. Desktopanwendung in C++17 mit Qt 6.
 
-**Stand:** im Aufbau. Bisher gibt es nur das Programmgerüst: Es öffnet keinen Port und sendet nichts. Was geplant ist, steht in der [Spezifikation](docs/SPEZIFIKATION.md); den Fortschritt zeigen der [Paketplan](docs/PAKETPLAN.md) und das [Fortschrittsprotokoll](docs/STAND.md).
+**Stand:** im Aufbau. Bisher gibt es den Adapter-Selbsttest, den Busmonitor und den Mitschnitt, nur unter Linux und noch nicht an echter Hardware geprüft. Das Programm sendet nur das Selbsttest-Muster und nach einer Kollision das CI-V-Kollisionszeichen `FC`; Befehle sendet es nicht. Was geplant ist, steht in der [Spezifikation](docs/SPEZIFIKATION.md); den Fortschritt zeigen der [Paketplan](docs/PAKETPLAN.md) und das [Fortschrittsprotokoll](docs/STAND.md).
 
 ### Sicherheit
 
 Das Programm wird ohne Gewährleistung bereitgestellt (siehe [LICENSE](LICENSE)). Abläufe mit sendeauslösenden Befehlen laufen auf eigene Verantwortung und nur in eine Kunstlast.
+
+Beim Öffnen eines seriellen Ports kann das Betriebssystem DTR und RTS kurz aktivieren, bevor das Programm sie abschaltet. Vor dem Verbinden am Funkgerät USB SEND/Keying über DTR oder RTS ausschalten.
 
 ### Bauen
 

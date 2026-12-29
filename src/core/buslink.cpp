@@ -153,15 +153,17 @@ void BusLink::onReceived(const QByteArray &data, qint64 arrivalNs)
         return;
     }
 
+    // The echo of our own FC may follow other bytes that were still on their way.
+    QByteArray others = data;
     if (m_state == State::JammerEcho) {
-        while (used < data.size() && m_echoCount < kJammerLength
-               && static_cast<quint8>(data.at(used)) == kJammer) {
-            ++used;
+        for (int position = 0; m_echoCount < kJammerLength
+             && (position = int(others.indexOf(static_cast<char>(kJammer)))) >= 0;) {
+            others.remove(position, 1);
             ++m_echoCount;
         }
     }
-    if (used < data.size())
-        m_parser.feed(data.mid(used), arrivalNs, out);
+    if (!others.isEmpty())
+        m_parser.feed(others, arrivalNs, out);
     publish(out);
 }
 
@@ -169,6 +171,9 @@ void BusLink::handleCollision(const QByteArray &received, qint64 arrivalNs, BusE
 {
     m_timer.stop();
     m_transport->discardOutput();
+    // Bytes already handed to the adapter can no longer be recalled; the bus counts as busy
+    // until they are out.
+    m_lastActivityNs = qMax(m_lastActivityNs, m_result.writeNs + m_pattern.size() * m_byteNs);
     BusEvent event;
     event.type = BusEvent::Type::Collision;
     event.startNs = m_result.writeNs;

@@ -72,7 +72,7 @@ Week numbers count build weeks from the start, without waiting times. / Wochen a
   Rahmenparser, Echo, Kollision, Jammer, Laufzähler (Spezifikation Abschnitt 4, Zähler)
 - [x] **P05** – Adapter self-test, measurement uncertainty
   Adapter-Selbsttest, Messunsicherheit
-- [ ] **P06** – Bus monitor in the UI, recording written continuously to the storage medium, no ring buffer (spec section 12, Recording)
+- [x] **P06** – Bus monitor in the UI, recording written continuously to the storage medium, no ring buffer (spec section 12, Recording)
   Busmonitor in der Oberfläche, Mitschnitt fortlaufend auf den Datenträger, kein Ringspeicher (Spezifikation Abschnitt 12, Mitschnitt)
   UI per / Gestaltung nach `docs/ui-draft/` (Lauf.dc.html)
 - [ ] **⏸ H1** – Intermediate test with the Pico (approx. 15 min) — waits for the user's report

@@ -3,7 +3,9 @@
 #include <QRandomGenerator>
 
 #include <algorithm>
+#include <chrono>
 #include <cmath>
+#include <thread>
 
 namespace civ {
 
@@ -177,6 +179,12 @@ void SelfTest::sendNext()
 {
     if (!m_running)
         return;
+    // Timers run in whole milliseconds and start at the arrival of an echo. Without a random
+    // fraction the probes would be locked to the time grid of a USB adapter, and probes of
+    // different length would show different latencies.
+    std::this_thread::sleep_for(
+        std::chrono::microseconds(QRandomGenerator::global()->bounded(1000)));
+
     const int probe = int(m_samples.size());
     m_pattern = selfTestPattern(probe, probe % 2 ? kLongProbe : kShortProbe);
     if (!m_link->sendSelfTestPattern(m_pattern))
@@ -225,8 +233,8 @@ void SelfTest::onSent(const SendResult &sent)
         finish(evaluateSelfTest(m_samples, m_link->baudRate(), m_latencyTimerMs));
         return;
     }
-    // The random pause makes sure that a time grid of the adapter becomes visible.
-    m_pause.start(QRandomGenerator::global()->bounded(20));
+    // Longer than the bus-idle time, so that the moment of sending depends on this pause only.
+    m_pause.start(int(BusLink::kIdleNs / 1000000) + 1 + QRandomGenerator::global()->bounded(20));
 }
 
 void SelfTest::finish(SelfTestResult result)

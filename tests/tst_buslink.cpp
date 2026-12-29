@@ -64,6 +64,20 @@ private slots:
         QVERIFY(m_bus->writeTimes[2] - m_bus->writeTimes[1] > 10 * 1000000);
     }
 
+    void ownJammerIsRecognisedBehindOtherBytes()
+    {
+        int call = 0;
+        m_bus->echo = [&](const QByteArray &b) {
+            ++call;
+            return call == 1 ? QByteArray(b.size(), '\0') : call == 2 ? "\x11\x22" + b : b;
+        };
+        m_link->sendSelfTestPattern("\x55\x2A");
+        QTRY_COMPARE(m_results.size(), 1);
+        QCOMPARE(m_results[0].status, Status::EchoOk);
+        QCOMPARE(count(Type::Jammer), 0);
+        QCOMPARE(count(Type::SentJammer), 1);
+    }
+
     void givesUpAfterThreeRetries()
     {
         m_bus->echo = [](const QByteArray &b) {

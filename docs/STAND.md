@@ -21,6 +21,17 @@ Plan and rules: [PAKETPLAN.md](PAKETPLAN.md)
 
 ## Entries / Einträge
 
+### 2026-12-29 10:25 · P06 · complete
+- Done: Bus monitor with port selection, key figures, filters, address conflict warning, self-test panel with repetition every 30 min, automatic reconnection. Recording in blocks of at most 0.9 s with forced write, checksum per block, storage space limits, saving after a crash, re-loading. Port, recording and user interface run in separate threads; system sleep is prevented while recording. Version 0.2.0. Checked with a simulated adapter incl. abrupt termination of the program.
+- Open / next run continues at: H1, intermediate test with the Pico by the user.
+- Observations: Not yet tested on real hardware or over several hours. The jammer sequence (5 × FC, bus idle before and after) was compared with the CI-V Reference Manual v3.2, section 5-4. Not included yet: latency histogram (needs responses, P12), decoding of commands (P08), German user interface (P25), several ports at the same time and recording in the command-line program (P18). Until the self-test has determined the uncertainty, the monitor shows only the time of day in whole seconds.
+- Commit: `P06: bus monitor, continuous recording`
+
+- Erledigt: Busmonitor mit Port-Auswahl, Kennzahlen, Filtern, Warnung bei Adresskonflikt, Selbsttest mit Wiederholung alle 30 min, automatischem Wiederverbinden. Mitschnitt in Blöcken von höchstens 0,9 s mit erzwungenem Schreiben, Prüfsumme je Block, Speicherplatzgrenzen, Sichern nach Absturz, Wiedereinlesen. Port, Mitschnitt und Oberfläche laufen in getrennten Threads; während des Mitschnitts wird der Ruhezustand verhindert. Version 0.2.0. Geprüft mit nachgebildetem Adapter einschließlich hartem Abbruch des Programms.
+- Offen / nächster Lauf macht weiter bei: H1, Zwischentest mit dem Pico durch den Anwender.
+- Auffälligkeiten: Noch nicht an echter Hardware und nicht über mehrere Stunden geprüft. Die Jammer-Folge (5 × FC, Bus davor und danach frei) wurde mit dem CI-V Reference Manual v3.2, Abschnitt 5-4, verglichen. Noch nicht enthalten: Latenz-Histogramm (braucht Antworten, P12), Dekodierung der Befehle (P08), deutsche Oberfläche (P25), mehrere Ports gleichzeitig und Mitschnitt im Kommandozeilenprogramm (P18). Solange der Selbsttest die Unsicherheit nicht bestimmt hat, zeigt der Monitor nur die Uhrzeit in ganzen Sekunden.
+- Commit: `P06: bus monitor, continuous recording`
+
 ### 2026-12-29 10:19 · P05 · complete
 - Done: Adapter self-test with 60 probes (480 bytes) of 4 and 12 bytes at random intervals, fixed latency, jitter (type A), time grid (type B), U with k = 2, decision rule according to ILAC-G8, output formats for time values. The FTDI latency timer is read on Linux.
 - Open / next run continues at: P06. Repetition every 30 min and display come with P06. Without echo no uncertainty is stated yet; the estimate from response times needs commands and follows after P08.

@@ -2,6 +2,7 @@
 #include "core/about.h"
 
 #include <QApplication>
+#include <QTimer>
 
 int main(int argc, char *argv[])
 {
@@ -11,5 +12,6 @@ int main(int argc, char *argv[])
 
     civ::MainWindow window;
     window.show();
+    QTimer::singleShot(0, &window, &civ::MainWindow::offerRecovery);
     return application.exec();
 }
