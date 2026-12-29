@@ -4,7 +4,15 @@ configure_file(version.h.in "${CMAKE_CURRENT_BINARY_DIR}/generated/core/version.
 add_library(civ_core STATIC
     about.cpp
     about.h
+    busevent.cpp
+    busevent.h
+    buslink.cpp
+    buslink.h
     clock.h
+    counters.cpp
+    counters.h
+    frameparser.cpp
+    frameparser.h
     portlist.cpp
     portlist.h
     serialtransport.cpp

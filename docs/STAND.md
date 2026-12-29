@@ -21,6 +21,17 @@ Plan and rules: [PAKETPLAN.md](PAKETPLAN.md)
 
 ## Entries / Einträge
 
+### 2026-12-29 10:15 · P04 · complete
+- Done: Frame parser without byte loss (frames, discarded data by reason, jammer), bus layer with bus-idle check, echo comparison, collision handling (abort, 5 × FC, back-off, max. 3 retries), counters independent of any buffer. Unit tests incl. random byte sequences and a simulated bus.
+- Open / next run continues at: P05.
+- Observations: Own definitions: a frame without continuation is closed after 100 ms (above the latency of common adapters), maximum frame length 1024 bytes, bus busy is reported after 5 s. An incomplete echo is treated as a collision, a completely missing echo is not.
+- Commit: `P04: frame parser, echo, collision, jammer, run counters`
+
+- Erledigt: Rahmenparser ohne Byteverlust (Rahmen, Verworfenes nach Grund, Jammer), Busschicht mit Prüfung auf freien Bus, Echovergleich, Kollisionsbehandlung (Abbruch, 5 × FC, Wartezeit, max. 3 Wiederholungen), Zähler unabhängig von jedem Puffer. Unit-Tests mit zufälligen Bytefolgen und nachgebildetem Bus.
+- Offen / nächster Lauf macht weiter bei: P05.
+- Auffälligkeiten: Eigene Festlegungen: Ein Rahmen ohne Fortsetzung wird nach 100 ms abgeschlossen (über der Latenz üblicher Adapter), größte Rahmenlänge 1024 Byte, belegter Bus wird nach 5 s gemeldet. Ein unvollständiges Echo gilt als Kollision, ein ganz fehlendes nicht.
+- Commit: `P04: frame parser, echo, collision, jammer, run counters`
+
 ### 2026-12-29 10:13 · P03 · complete
 - Done: Serial transport (8N1, no handshake, DTR and RTS switched off and read back; if that fails, the port is closed again), port list with adapter detection, timestamp source, transmit check point (only self-test pattern and FC). The command-line program lists ports with `--list-ports`. Tests with pseudo terminals. P03 to P06 are built in one go at the user's request.
 - Open / next run continues at: P04. Port selection in the user interface comes with P06.

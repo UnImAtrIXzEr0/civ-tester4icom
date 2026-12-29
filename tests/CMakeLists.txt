@@ -10,6 +10,8 @@ target_compile_definitions(tst_about PRIVATE
     SOURCE_DIR="${PROJECT_SOURCE_DIR}")
 
 civ_add_test(tst_transmitgate)
+civ_add_test(tst_frameparser)
+civ_add_test(tst_buslink)
 if(UNIX)
     civ_add_test(tst_serialtransport) # uses pseudo terminals
 endif()

@@ -68,7 +68,7 @@ Week numbers count build weeks from the start, without waiting times. / Wochen a
 
 ### Week 2 / Woche 2
 
-- [ ] **P04** – Frame parser, echo, collision, jammer, run counters (spec section 4, Counters)
+- [x] **P04** – Frame parser, echo, collision, jammer, run counters (spec section 4, Counters)
   Rahmenparser, Echo, Kollision, Jammer, Laufzähler (Spezifikation Abschnitt 4, Zähler)
 - [ ] **P05** – Adapter self-test, measurement uncertainty
   Adapter-Selbsttest, Messunsicherheit
