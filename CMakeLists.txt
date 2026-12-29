@@ -20,7 +20,7 @@ endif()
 include(CTest) # defines BUILD_TESTING
 
 # 6.4 is the version shipped with Ubuntu 24.04 and Raspberry Pi OS Bookworm.
-find_package(Qt6 6.4 REQUIRED COMPONENTS Core Widgets)
+find_package(Qt6 6.4 REQUIRED COMPONENTS Core SerialPort Widgets)
 qt_standard_project_setup()
 
 # Warning level for our own targets.

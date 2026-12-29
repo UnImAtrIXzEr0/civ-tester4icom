@@ -21,6 +21,17 @@ Plan and rules: [PAKETPLAN.md](PAKETPLAN.md)
 
 ## Entries / Einträge
 
+### 2026-12-29 10:13 · P03 · complete
+- Done: Serial transport (8N1, no handshake, DTR and RTS switched off and read back; if that fails, the port is closed again), port list with adapter detection, timestamp source, transmit check point (only self-test pattern and FC). The command-line program lists ports with `--list-ports`. Tests with pseudo terminals. P03 to P06 are built in one go at the user's request.
+- Open / next run continues at: P04. Port selection in the user interface comes with P06.
+- Observations: The Linux kernel itself raises DTR and RTS for a moment when a port is opened; the program switches them off immediately afterwards but cannot prevent the pulse. Before connecting a radio, USB SEND/keying must be off in the radio. 1200 Bd is blocked for Raspberry Pi Pico adapters, because this setting with DTR off can restart the Pico in boot loader mode.
+- Commit: `P03: serial transport, DTR/RTS off, port list`
+
+- Erledigt: Serieller Transport (8N1, ohne Handshake, DTR und RTS werden abgeschaltet und zurückgelesen; gelingt das nicht, wird der Port wieder geschlossen), Portliste mit Adaptererkennung, Zeitstempelquelle, Prüfstelle fürs Senden (nur Selbsttest-Muster und FC). Das Kommandozeilenprogramm listet Ports mit `--list-ports`. Tests mit Pseudoterminals. P03 bis P06 werden auf Wunsch des Anwenders am Stück gebaut.
+- Offen / nächster Lauf macht weiter bei: P04. Die Port-Auswahl in der Oberfläche kommt mit P06.
+- Auffälligkeiten: Der Linux-Kernel setzt DTR und RTS beim Öffnen eines Ports selbst kurz aktiv; das Programm schaltet sie sofort danach ab, kann den Impuls aber nicht verhindern. Vor dem Anschluss eines Funkgeräts muss dort USB SEND/Keying ausgeschaltet sein. 1200 Bd ist für Raspberry-Pi-Pico-Adapter gesperrt, weil diese Einstellung bei inaktivem DTR den Pico im Bootloader neu starten kann.
+- Commit: `P03: serial transport, DTR/RTS off, port list`
+
 ### 2026-12-29 09:50 · P02 · complete
 - Done: GitHub Actions workflow for Linux x86_64 on Ubuntu 24.04 (build with warnings as errors, unit tests, AppImage, start on a virtual display); first run successful. The AppImage is attached to every run as an artifact for 30 days, no release. Script `packaging/linux/build-appimage.sh`, tools pinned by version and checksum.
 - Open / next run continues at: P03 (serial transport).

@@ -27,7 +27,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install --yes --no-install-recommends \
-            ninja-build qt6-base-dev desktop-file-utils xvfb \
+            ninja-build qt6-base-dev qt6-serialport-dev desktop-file-utils xvfb \
             libxcb-cursor0 libxcb-icccm4 libxcb-keysyms1 libxcb-shape0 libxcb-xinerama0
 
       - name: Build

@@ -1,9 +1,18 @@
-qt_add_executable(tst_about tst_about.cpp)
-target_link_libraries(tst_about PRIVATE civ_core civ_warnings Qt6::Test)
+function(civ_add_test name)
+    qt_add_executable(${name} ${name}.cpp)
+    target_link_libraries(${name} PRIVATE civ_core civ_warnings Qt6::Test)
+    add_test(NAME ${name} COMMAND ${name})
+endfunction()
+
+civ_add_test(tst_about)
 target_compile_definitions(tst_about PRIVATE
     EXPECTED_VERSION="${PROJECT_VERSION}"
     SOURCE_DIR="${PROJECT_SOURCE_DIR}")
-add_test(NAME tst_about COMMAND tst_about)
+
+civ_add_test(tst_transmitgate)
+if(UNIX)
+    civ_add_test(tst_serialtransport) # uses pseudo terminals
+endif()
 
 add_test(NAME cli_version COMMAND civ_cli --version)
 set_tests_properties(cli_version PROPERTIES

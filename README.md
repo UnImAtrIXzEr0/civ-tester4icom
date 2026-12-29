@@ -17,7 +17,7 @@ The program is provided without warranty (see [LICENSE](LICENSE)). Sequences con
 Requirements: 64-bit system, C++17 compiler, CMake 3.22 or later, Ninja, Qt 6.4 or later. On Ubuntu 24.04:
 
 ```sh
-sudo apt install g++ cmake ninja-build qt6-base-dev
+sudo apt install g++ cmake ninja-build qt6-base-dev qt6-serialport-dev
 cmake -S . -B build -G Ninja
 cmake --build build
 ctest --test-dir build --output-on-failure
