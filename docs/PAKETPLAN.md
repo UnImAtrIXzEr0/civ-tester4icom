@@ -53,7 +53,7 @@ Week numbers count build weeks from the start, without waiting times. / Wochen a
 
 ### Week 1 / Woche 1
 
-- [ ] **P01** – Repository foundation: LICENSE, README, .gitignore, structure, CMake
+- [x] **P01** – Repository foundation: LICENSE, README, .gitignore, structure, CMake
   Repo-Grundlage: LICENSE, README, .gitignore, Struktur, CMake
 - [ ] **P02** – Build pipeline Windows, Linux, Raspberry Pi
   Build-Pipeline Windows, Linux, Raspberry Pi
